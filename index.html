@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>কিউর হোমিও হল — ৮ ধাপের রোগীলিপি (HomeoSphere)</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: #f2f6f4;
+      color: #1e2d24;
+      line-height: 1.55;
+    }
+    .container {
+      max-width: 860px;
+      margin: 24px auto;
+      background: #ffffff;
+      border-radius: 14px;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+    }
+    .header {
+      background: linear-gradient(135deg, #0f5132, #198754);
+      color: #ffffff;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;	
+    }
+    .logo-img {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #d1e7dd;
+      background: #ffffff;
+      flex-shrink: 0;
+    }
+    .header h1 {
+      margin: 0 0 4px 0;
+      font-size: 1.45rem;
+    }
+    .header p {
+      margin: 0;
+      font-size: 0.92rem;
+      opacity: 0.95;
+    }
+    .progress-wrap {
+      background: #e9f2ed;
+      padding: 12px 24px;
+      border-bottom: 1px solid #d7e6de;
+    }
+    .progress-bar-bg {
+      height: 9px;
+      background: #cfe2d8;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 12.5%;
+      background: #198754;
+      transition: width 0.25s ease;
+    }
+    .form-body {
+      padding: 24px;
+    }
+    .step-panel {
+      display: none;
+    }
+    .step-panel.active {
+      display: block;
+    }
+    .step-title {
+      font-size: 1.15rem;
+      color: #0f5132;
+      margin: 0 0 14px 0;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #d1e7dd;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+    .field {
+      margin-bottom: 14px;
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      font-size: 0.94rem;
+    }
+    input[type="text"],
+    input[type="number"],
+    input[type="tel"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #b8cbc0;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      background: #fff;
+    }
+    textarea {
+      min-height: 85px;
+      resize: vertical;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #198754;
+      box-shadow: 0 0 0 3px rgba(25, 135, 84, 0.14);
+    }
+    .nav-buttons {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid #e2ece6;
+      flex-wrap: wrap;
+    }
+    button {
+      border: none;
+      border-radius: 8px;
+      padding: 10px 18px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.08s ease, opacity 0.2s ease;
+    }
+    button:active {
+      transform: scale(0.98);
+    }
+    .btn-prev {
+      background: #e2e8e4;
+      color: #1e2d24;
+    }
+    .btn-next {
+      background: #198754;
+      color: #ffffff;
+    }
+    .btn-submit {
+      background: #0f5132;
+      color: #ffffff;
+    }
+    .btn-gemini {
+      background: #1a73e8;
+      color: #ffffff;
+    }
+    .btn-copy {
+      background: #495057;
+      color: #ffffff;
+    }
+    .summary-box {
+      background: #f8fbf9;
+      border: 1px solid #cfe2d8;
+      border-radius: 10px;
+      padding: 16px;
+      white-space: pre-wrap;
+      font-size: 0.92rem;
+      max-height: 360px;
+      overflow-y: auto;
+      margin-top: 12px;
+    }
+    .action-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+    .status-msg {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 8px
