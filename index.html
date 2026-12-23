@@ -5,179 +5,272 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>কিউর হোমিও হল — ৮ ধাপের রোগীলিপি (HomeoSphere)</title>
   <style>
+    :root {
+      --bg: #f4f6f4;
+      --card: #ffffff;
+      --primary: #14532d;
+      --primary-light: #dcfce7;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+    }
     * { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-      background: #f2f6f4;
-      color: #1e2d24;
+      background: var(--bg);
+      color: var(--text);
       line-height: 1.55;
     }
-    .container {
-      max-width: 860px;
-      margin: 24px auto;
-      background: #ffffff;
-      border-radius: 14px;
-      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.08);
-      overflow: hidden;
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 18px 20px;
+      text-align: center;
     }
-    .header {
-      background: linear-gradient(135deg, #0f5132, #198754);
-      color: #ffffff;
-      padding: 20px 24px;
+    header h1 { margin: 0; font-size: 1.35rem; }
+    header p { margin: 4px 0 0; font-size: 0.9rem; opacity: 0.92; }
+    .container { max-width: 820px; margin: 20px auto; padding: 0 14px 40px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .steps {
       display: flex;
-      align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;	
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
     }
-    .logo-img {
-      width: 68px;
-      height: 68px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 3px solid #d1e7dd;
-      background: #ffffff;
-      flex-shrink: 0;
-    }
-    .header h1 {
-      margin: 0 0 4px 0;
-      font-size: 1.45rem;
-    }
-    .header p {
-      margin: 0;
-      font-size: 0.92rem;
-      opacity: 0.95;
-    }
-    .progress-wrap {
-      background: #e9f2ed;
-      padding: 12px 24px;
-      border-bottom: 1px solid #d7e6de;
-    }
-    .progress-bar-bg {
-      height: 9px;
-      background: #cfe2d8;
+    .step-pill {
+      padding: 6px 10px;
       border-radius: 999px;
-      overflow: hidden;
-      margin-top: 8px;
+      font-size: 0.8rem;
+      background: #e2e8f0;
+      color: var(--text);
+      border: none;
+      cursor: pointer;
     }
-    .progress-bar-fill {
-      height: 100%;
-      width: 12.5%;
-      background: #198754;
-      transition: width 0.25s ease;
-    }
-    .form-body {
-      padding: 24px;
-    }
-    .step-panel {
-      display: none;
-    }
-    .step-panel.active {
-      display: block;
-    }
-    .step-title {
-      font-size: 1.15rem;
-      color: #0f5132;
-      margin: 0 0 14px 0;
-      padding-bottom: 8px;
-      border-bottom: 2px solid #d1e7dd;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 14px;
-    }
-    .field {
-      margin-bottom: 14px;
-    }
-    label {
-      display: block;
+    .step-pill.active {
+      background: var(--primary);
+      color: #fff;
       font-weight: 600;
-      margin-bottom: 6px;
-      font-size: 0.94rem;
     }
-    input[type="text"],
-    input[type="number"],
-    input[type="tel"],
-    select,
-    textarea {
+    .panel { display: none; }
+    .panel.active { display: block; }
+    label { display: block; font-weight: 600; margin: 12px 0 5px; font-size: 0.95rem; }
+    input, textarea, select {
       width: 100%;
       padding: 10px 12px;
-      border: 1px solid #b8cbc0;
+      border: 1px solid var(--border);
       border-radius: 8px;
       font-size: 0.95rem;
       font-family: inherit;
-      background: #fff;
     }
-    textarea {
-      min-height: 85px;
-      resize: vertical;
-    }
-    input:focus, select:focus, textarea:focus {
-      outline: none;
-      border-color: #198754;
-      box-shadow: 0 0 0 3px rgba(25, 135, 84, 0.14);
-    }
-    .nav-buttons {
+    textarea { min-height: 95px; resize: vertical; }
+    .actions {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-top: 22px;
-      padding-top: 16px;
-      border-top: 1px solid #e2ece6;
+      gap: 10px;
+      margin-top: 18px;
       flex-wrap: wrap;
     }
     button {
-      border: none;
-      border-radius: 8px;
       padding: 10px 18px;
+      border-radius: 8px;
+      border: 1px solid var(--primary);
       font-size: 0.95rem;
-      font-weight: 600;
       cursor: pointer;
-      transition: transform 0.08s ease, opacity 0.2s ease;
     }
-    button:active {
-      transform: scale(0.98);
-    }
-    .btn-prev {
-      background: #e2e8e4;
-      color: #1e2d24;
-    }
-    .btn-next {
-      background: #198754;
-      color: #ffffff;
-    }
-    .btn-submit {
-      background: #0f5132;
-      color: #ffffff;
-    }
-    .btn-gemini {
-      background: #1a73e8;
-      color: #ffffff;
-    }
-    .btn-copy {
-      background: #495057;
-      color: #ffffff;
-    }
-    .summary-box {
-      background: #f8fbf9;
-      border: 1px solid #cfe2d8;
-      border-radius: 10px;
-      padding: 16px;
-      white-space: pre-wrap;
-      font-size: 0.92rem;
-      max-height: 360px;
-      overflow-y: auto;
-      margin-top: 12px;
-    }
-    .action-row {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-secondary { background: #fff; color: var(--primary); }
+    .status {
       margin-top: 14px;
+      padding: 12px;
+      border-radius: 8px;
+      background: var(--primary-light);
+      color: var(--primary);
+      display: none;
+      font-weight: 500;
     }
-    .status-msg {
-      margin-top: 12px;
-      padding: 10px 14px;
-      border-radius: 8px
+    .settings-box { font-size: 0.9rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>কিউর হোমিও হল — ৮ ধাপের রোগীলিপি (HomeoSphere)</h1>
+    <p>খালিশা চাপানী দিঘির পাড় বাজার, ডিমলা, নীলফামারি | পরামর্শ: সকাল ১০টা – রাত ৯টা</p>
+  </header>
+
+  <div class="container">
+    <div class="card">
+      <div class="steps" id="stepsBar"></div>
+
+      <form id="caseForm">
+        <!-- ১. পরিচিতি -->
+        <div class="panel active" data-step="0">
+          <h3>১. রোগী পরিচিতি</h3>
+          <label>রোগীর নাম</label>
+          <input type="text" name="name" required />
+          <label>বয়স ও লিঙ্গ</label>
+          <input type="text" name="ageSex" placeholder="যেমন: ৩২ বছর, পুরুষ" />
+          <label>মোবাইল / WhatsApp নম্বর</label>
+          <input type="text" name="phone" />
+          <label>ঠিকানা</label>
+          <input type="text" name="address" />
+        </div>
+
+        <!-- ২. বর্তমান কষ্ট -->
+        <div class="panel" data-step="1">
+          <h3>২. বর্তমান কষ্টের বিবরণ</h3>
+          <label>প্রধান সমস্যা ও কতদিন ধরে</label>
+          <textarea name="chiefComplaint"></textarea>
+          <label>বৃদ্ধি ও উপশম (Modalities)</label>
+          <textarea name="modalities"></textarea>
+        </div>
+
+        <!-- ৩. সার্বদৈহিক -->
+        <div class="panel" data-step="2">
+          <h3>৩. সার্বদৈহিক অবস্থা</h3>
+          <label>ক্ষুধা, পিপাসা, জিহ্বা, মল-মূত্র ও ঘুম</label>
+          <textarea name="physicals"></textarea>
+        </div>
+
+        <!-- ৪. সাধারণ লক্ষণ -->
+        <div class="panel" data-step="3">
+          <h3>৪. সাধারণ লক্ষণ</h3>
+          <label>তাপকাতরতা (ঠান্ডা/গরম), ঋতু ও পরিবেশগত প্রতিক্রিয়া</label>
+          <textarea name="generals"></textarea>
+        </div>
+
+        <!-- ৫. যৌন জীবন -->
+        <div class="panel" data-step="4">
+          <h3>৫. যৌন জীবন ও স্ত্রী-রোগ সংক্রান্ত তথ্য</h3>
+          <label>প্রাসঙ্গিক বিবরণ (প্রযোজ্য ক্ষেত্রে)</label>
+          <textarea name="sexualHistory"></textarea>
+        </div>
+
+        <!-- ৬. মানসিক লক্ষণ -->
+        <div class="panel" data-step="5">
+          <h3>৬. মানসিক লক্ষণ</h3>
+          <label>মেজাজ, ভয়, দুশ্চিন্তা, আবেগ ও আচরণ</label>
+          <textarea name="mentals"></textarea>
+        </div>
+
+        <!-- ৭. পূর্ব রোগ -->
+        <div class="panel" data-step="6">
+          <h3>৭. পূর্ব রোগ ও পারিবারিক ইতিহাস</h3>
+          <label>আগের রোগ, অপারেশন বা পরিবারের রোগসমূহ</label>
+          <textarea name="pastFamily"></textarea>
+        </div>
+
+        <!-- ৮. মায়াজম -->
+        <div class="panel" data-step="7">
+          <h3>৮. মায়াজম ও চূড়ান্ত জমা</h3>
+          <label>প্রাথমিক মায়াজম পর্যবেক্ষণ (ঐচ্ছিক)</label>
+          <select name="miasm">
+            <option value="">নির্বাচন করুন</option>
+            <option value="সোরিক">সোরিক</option>
+            <option value="সাইকোটিক">সাইকোটিক</option>
+            <option value="সিফিলিটিক">সিফিলিটিক</option>
+            <option value="মিশ্র">মিশ্র</option>
+          </select>
+          <label>Google Apps Script Web App URL (/exec)</label>
+          <input type="url" id="gasUrl" placeholder="https://script.google.com/macros/s/.../exec" />
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn-secondary" id="prevBtn">আগের ধাপ</button>
+          <div>
+            <button type="button" class="btn-secondary" id="nextBtn">পরের ধাপ</button>
+            <button type="submit" class="btn-primary" id="submitBtn" style="display:none;">রোগীলিপি জমা দিন</button>
+          </div>
+        </div>
+      </form>
+
+      <div class="status" id="statusBox"></div>
+    </div>
+
+    <div class="card settings-box">
+      <strong>নোট:</strong> একক ঔষধ ভিত্তিক ক্লিনিক্যাল রোগীলিপির জন্য এই ফর্ম। Google Apps Script URL সেভ করলে সাবমিশন আপনার Google Sheet-এ যুক্ত হবে এবং ব্রাউজারে স্থানীয় ব্যাকআপ থাকবে।
+    </div>
+  </div>
+
+  <script>
+    const stepNames = [
+      "১. পরিচিতি", "২. বর্তমান কষ্ট", "৩. সার্বদৈহিক", "৪. সাধারণ লক্ষণ",
+      "৫. যৌন জীবন", "৬. মানসিক লক্ষণ", "৭. পূর্ব রোগ", "৮. মায়াজম"
+    ];
+    let current = 0;
+    const stepsBar = document.getElementById("stepsBar");
+    const panels = [...document.querySelectorAll(".panel")];
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const submitBtn = document.getElementById("submitBtn");
+    const gasInput = document.getElementById("gasUrl");
+    const statusBox = document.getElementById("statusBox");
+
+    gasInput.value = localStorage.getItem("homeosphere_gas_url") || "";
+    gasInput.addEventListener("change", () => {
+      localStorage.setItem("homeosphere_gas_url", gasInput.value.trim());
+    });
+
+    function renderSteps() {
+      stepsBar.innerHTML = "";
+      stepNames.forEach((name, idx) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "step-pill" + (idx === current ? " active" : "");
+        b.textContent = name;
+        b.onclick = () => { current = idx; updateUI(); };
+        stepsBar.appendChild(b);
+      });
+    }
+
+    function updateUI() {
+      panels.forEach((p, i) => p.classList.toggle("active", i === current));
+      prevBtn.disabled = current === 0;
+      const isLast = current === panels.length - 1;
+      nextBtn.style.display = isLast ? "none" : "inline-block";
+      submitBtn.style.display = isLast ? "inline-block" : "none";
+      renderSteps();
+    }
+
+    prevBtn.onclick = () => { if (current > 0) { current--; updateUI(); } };
+    nextBtn.onclick = () => { if (current < panels.length - 1) { current++; updateUI(); } };
+
+    document.getElementById("caseForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(e.target).entries());
+      data.submittedAt = new Date().toISOString();
+
+      const localCases = JSON.parse(localStorage.getItem("homeosphere_cases") || "[]");
+      localCases.push(data);
+      localStorage.setItem("homeosphere_cases", JSON.stringify(localCases));
+
+      const url = gasInput.value.trim();
+      if (url) {
+        localStorage.setItem("homeosphere_gas_url", url);
+        try {
+          await fetch(url, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(data)
+          });
+          statusBox.textContent = "রোগীলিপি স্থানীয়ভাবে এবং Google Sheet-এ পাঠানোর অনুরোধ সম্পন্ন হয়েছে।";
+        } catch (err) {
+          statusBox.textContent = "স্থানীয়ভাবে সংরক্ষিত হয়েছে; তবে Google Sheet সিঙ্কে সমস্যা হয়েছে।";
+        }
+      } else {
+        statusBox.textContent = "রোগীলিপি স্থানীয়ভাবে সংরক্ষিত হয়েছে। Google Sheet-এ পাঠাতে ৮ম ধাপে Apps Script URL দিন।";
+      }
+      statusBox.style.display = "block";
+    });
+
+    updateUI();
+  </script>
+</body>
+</html>
