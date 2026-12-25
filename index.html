@@ -271,6 +271,29 @@
     });
 
     updateUI();
-  </script>
+  </script><script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
+  import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "আপনার_কপি_করা_apiKey",
+    authDomain: "homoro-b3dd9.firebaseapp.com",
+    projectId: "homoro-b3dd9",
+    storageBucket: "homoro-b3dd9.firebasestorage.app",
+    messagingSenderId: "991514547658",
+    appId: "1:991514547658:web:eba8bb9b98db6f34402b33"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  window.savePatientToFirestore = async function (patientData) {
+    const docRef = await addDoc(collection(db, "patients"), {
+      ...patientData,
+      createdAt: serverTimestamp()
+    });
+    return docRef.id;
+  };
+</script>
 </body>
 </html>
