@@ -260,7 +260,11 @@
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(data)
           });
-          statusBox.textContent = "রোগীলিপি স্থানীয়ভাবে এবং Google Sheet-এ পাঠানোর অনুরোধ সম্পন্ন হয়েছে।";
+         if (window.savePatientToFirestore) {
+  await window.savePatientToFirestore(data).catch(function (err) {
+    console.error("Firestore error:", err);
+  });
+} statusBox.textContent = "রোগীলিপি স্থানীয়ভাবে এবং Google Sheet-এ পাঠানোর অনুরোধ সম্পন্ন হয়েছে।";
         } catch (err) {
           statusBox.textContent = "স্থানীয়ভাবে সংরক্ষিত হয়েছে; তবে Google Sheet সিঙ্কে সমস্যা হয়েছে।";
         }
